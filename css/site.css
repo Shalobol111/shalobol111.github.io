@@ -1,0 +1,100 @@
+/* Поведение шапки и элементы, добавленные при переносе. */
+html {
+  scroll-padding-top: 6rem;
+}
+
+#site-header.is-scrolled,
+.documents-page #site-header {
+  background: var(--color-primary);
+  box-shadow: 0 2px 12px rgb(15 41 66 / 16%);
+}
+
+#mobile-menu[hidden] {
+  display: none;
+}
+
+#mobile-menu {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+@media (max-width: 380px) {
+  #site-header .gap-6 {
+    gap: .75rem;
+  }
+}
+
+.faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem;
+  list-style: none;
+  cursor: pointer;
+  font: 700 clamp(1rem, 2vw, 1.2rem) var(--font-display);
+  color: var(--color-primary);
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--color-muted);
+  font-size: 1.4rem;
+  font-weight: 400;
+  line-height: 1;
+  transition: transform .2s, background-color .2s;
+}
+
+.faq-item[open] .faq-icon {
+  transform: rotate(45deg);
+  background: var(--color-accent-soft);
+}
+
+.faq-answer {
+  padding: 0 1.5rem 1.5rem;
+  overflow-wrap: anywhere;
+}
+
+.form-privacy,
+.document-card a {
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+
+.form-status:empty {
+  display: none;
+}
+
+.form-status[data-state="error"] {
+  color: #a32121;
+}
+
+.form-status[data-state="success"] {
+  color: #146638;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: .7;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

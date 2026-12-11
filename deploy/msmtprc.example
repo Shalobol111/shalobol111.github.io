@@ -1,0 +1,14 @@
+# Пример для SMTP с STARTTLS на порту 587.
+defaults
+auth on
+tls on
+tls_starttls on
+tls_trust_file /etc/ssl/certs/ca-certificates.crt
+timeout 8
+
+account default
+host smtp.example.com
+port 587
+from sender@example.com
+user sender@example.com
+password ЗАМЕНИТЕ_НА_ПАРОЛЬ_ПРИЛОЖЕНИЯ
